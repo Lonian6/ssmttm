@@ -677,6 +677,377 @@
     </section>
     <!-- End audio table -->
 
+    <!-- RVQ two-stage comparison -->
+    <section class="hero is-small" id="rvq-demo">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-centered has-text-centered">
+                    <div class="column is-four-fifths">
+                        <h2 class="title is-3">First-Stage vs. Two-Stage Generation</h2>
+                        <div class="content has-text-justified">
+                        <p>
+                            This section compares the outputs of the first-stage LM and the full two-stage pipeline (LM + Discodiff refinement) on the same text prompts.
+                            The first-stage model only models the first codebook of DAC (&kappa;=1), so its outputs are decoded from a single codebook.
+                            For a fair reference, we additionally provide the ground-truth (real) song reconstructed with only the first DAC codebook as GT.
+                            All the text prompts are selected from MusicCaps. Select a caption below to listen to the samples.
+                        </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs is-centered is-toggle rvq-tabs">
+                    <ul>
+                        <li class="is-active" data-target="rvq-001"><a>Rock</a></li>
+                        <li data-target="rvq-002"><a>Jazz</a></li>
+                        <li data-target="rvq-003"><a>Classical</a></li>
+                        <li data-target="rvq-004"><a>Electronic</a></li>
+                        <li data-target="rvq-005"><a>Reggae</a></li>
+                    </ul>
+                </div>
+
+                <div class="rvq-panel" id="rvq-001">
+                    <p class="has-text-centered" style="margin-bottom: 1rem;"><i>"instrumental rock music with a drum kit, lots of cymbal crashes, acoustic guitar strumming, harmonized lead guitars and an active bass guitar."</i></p>
+                    <div class="table-container">
+                    <table class="table is-bordered is-striped is-fullwidth audio-table" style="vertical-align: middle;">
+                        <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>First-Stage</th>
+                            <th>Two-Stage</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>GT</b> (DAC, 1 codebook)</td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_gt.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>SiMBA / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_simba.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_simba_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_transformer.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_transformer_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer_mg / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_transformer_mg.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/001_transformer_mg_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <div class="rvq-panel" id="rvq-002" style="display: none;">
+                    <p class="has-text-centered" style="margin-bottom: 1rem;"><i>"The Jazz song features a saxophone solo melody playing over shimmering hi hats, groovy bass and shimmering bells melody. It sounds passionate, soft, mellow and soulful."</i></p>
+                    <div class="table-container">
+                    <table class="table is-bordered is-striped is-fullwidth audio-table" style="vertical-align: middle;">
+                        <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>First-Stage</th>
+                            <th>Two-Stage</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>GT</b> (DAC, 1 codebook)</td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_gt.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>SiMBA / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_simba.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_simba_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_transformer.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_transformer_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer_mg / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_transformer_mg.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/002_transformer_mg_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <div class="rvq-panel" id="rvq-003" style="display: none;">
+                    <p class="has-text-centered" style="margin-bottom: 1rem;"><i>"Orchestra music with pizzicato strings, bowed bass and cello, and a clave with reverb. The music feels stationary, like a vamp, with a sense of waiting."</i></p>
+                    <div class="table-container">
+                    <table class="table is-bordered is-striped is-fullwidth audio-table" style="vertical-align: middle;">
+                        <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>First-Stage</th>
+                            <th>Two-Stage</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>GT</b> (DAC, 1 codebook)</td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_gt.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>SiMBA / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_simba.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_simba_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_transformer.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_transformer_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer_mg / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_transformer_mg.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/003_transformer_mg_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <div class="rvq-panel" id="rvq-004" style="display: none;">
+                    <p class="has-text-centered" style="margin-bottom: 1rem;"><i>"A fast techno four on the floor beat with a repetitive driving bass, wild synthesizer sounds processed with delay. An energetic feeling that might be considered acid house."</i></p>
+                    <div class="table-container">
+                    <table class="table is-bordered is-striped is-fullwidth audio-table" style="vertical-align: middle;">
+                        <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>First-Stage</th>
+                            <th>Two-Stage</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>GT</b> (DAC, 1 codebook)</td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_gt.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>SiMBA / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_simba.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_simba_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_transformer.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_transformer_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer_mg / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_transformer_mg.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/004_transformer_mg_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <div class="rvq-panel" id="rvq-005" style="display: none;">
+                    <p class="has-text-centered" style="margin-bottom: 1rem;"><i>"An acoustic drum is playing a straight groove while an e-bass is playing a bassline that reminds of reggae. This feeling gets enhanced by a e-guitar strumming a short rhythmic chord on the offbeat giving the song its typical reggae vibe. On top of that, someone is playing a melody on a steeldrums. This song may be playing at beachbar."</i></p>
+                    <div class="table-container">
+                    <table class="table is-bordered is-striped is-fullwidth audio-table" style="vertical-align: middle;">
+                        <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>First-Stage</th>
+                            <th>Two-Stage</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>GT</b> (DAC, 1 codebook)</td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_gt.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>SiMBA / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_simba.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_simba_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_transformer.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_transformer_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: middle;"><b>Transformer_mg / Diffusion</b></td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_transformer_mg.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;">
+                                <audio controls preload="none">
+                                    <source src="static/audio/rvq/005_transformer_mg_disco.wav" type="audio/wav">
+                                </audio>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.rvq-tabs li').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.rvq-tabs li').forEach(function (t) { t.classList.remove('is-active'); });
+                tab.classList.add('is-active');
+                document.querySelectorAll('.rvq-panel').forEach(function (panel) {
+                    panel.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+                    panel.style.display = panel.id === tab.dataset.target ? '' : 'none';
+                });
+            });
+        });
+    });
+    </script>
+    <!-- End RVQ two-stage comparison -->
+
     <!-- Image grid -->
     <section class="hero is-small">
         <div class="hero-body">
